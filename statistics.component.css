@@ -1,1 +1,92 @@
 
+
+/* Main dashboard container */
+.statistics-dashboard {
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Introduction */
+.dashboard-intro {
+  padding: 24px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 16px;
+}
+
+.dashboard-intro h1 {
+  margin: 0 0 8px;
+}
+
+/* Disclaimer */
+.data-disclaimer {
+  font-size: 13px;
+  color: var(--dashboard-muted);
+}
+
+/* Summary statistics grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Chart grid */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+}
+
+/* General card styling */
+.dashboard-card {
+  padding: 24px;
+
+  background: var(--dashboard-background);
+  color: var(--dashboard-text);
+
+  border: 1px solid var(--dashboard-border);
+  border-radius: 16px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h2 {
+  font-size: 18px;
+  margin-top: 0;
+}
+
+.metric-value {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+/* Chart containers */
+.chart-placeholder {
+  min-height: 250px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--dashboard-surface-secondary);
+  border-radius: 10px;
+
+  color: var(--dashboard-muted);
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
