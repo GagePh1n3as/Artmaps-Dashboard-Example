@@ -1,1 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --dashboard-background: #ffffff;
+  --dashboard-text: #202832;
+  --dashboard-border: #dfe3e8;
+  --dashboard-muted: #65717e;
+  --dashboard-surface-secondary: #f2f4f7;
+}
+
+[data-theme="dark"] {
+  --dashboard-background: #1d242c;
+  --dashboard-text: #d8dee6;
+  --dashboard-border: #46515d;
+  --dashboard-muted: #aab4c0;
+  --dashboard-surface-secondary: #28313b;
+}
