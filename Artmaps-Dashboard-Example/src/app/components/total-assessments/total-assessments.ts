@@ -6,8 +6,8 @@ import { CommonModule } from '@angular/common';
   selector: 'app-total-assessments',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './total-assessments.html',
-  styleUrl: './total-assessments.css'
+templateUrl: './total-assessments/total-assessments.html',
+styleUrl: './total-assessments/total-assessments.css'
 })
 export class TotalAssessmentsComponent {
 
