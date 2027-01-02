@@ -11,7 +11,7 @@
   color: var(--dashboard-text, #222);
 }
 
-/* Introduction */
+/* Intro */
 .dashboard-intro {
   padding: 24px;
 
@@ -31,7 +31,7 @@
   color: var(--dashboard-muted, #666);
 }
 
-/* Summary statistics */
+/* Summary stats */
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -83,7 +83,7 @@
   color: var(--dashboard-muted, #666);
 }
 
-/* Responsive layout */
+/* Layout Responsiveness */
 @media (max-width: 850px) {
   .metrics-grid,
   .charts-grid {

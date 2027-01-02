@@ -16,7 +16,7 @@ Chart.register(...registerables);
 })
 export class StatisticsComponent implements AfterViewInit, OnDestroy {
 
-  // Connects our TypeScript code to the HTML canvas
+  // TypeScript <--> HTML canvas connection
   @ViewChild('yearlyChart')
   yearlyChart!: ElementRef<HTMLCanvasElement>;
   @ViewChild('provincialChart')
@@ -24,7 +24,7 @@ export class StatisticsComponent implements AfterViewInit, OnDestroy {
   private chartInstance?: Chart;
   private provincialChartInstance?: Chart;
 
-  // Fictional assessment data
+  // FICTIONAL ASSESSMENT DATA. CHANGE LATER.
   yearlyAssessments = [
     { year: 2018, assessments: 65 },
     { year: 2019, assessments: 82 },
@@ -35,7 +35,7 @@ export class StatisticsComponent implements AfterViewInit, OnDestroy {
     { year: 2024, assessments: 224 },
     { year: 2025, assessments: 268 }
   ];
-  // Fictional provincial assessment data
+  // FICTIONAL PROVINCIAL ASSESSMENT DATA. CHANGE LATER.
 provincialAssessments = [
   { province: 'Ontario', assessments: 390 },
   { province: 'Quebec', assessments: 220 },
@@ -100,7 +100,7 @@ provincialAssessments = [
         }
       }
     });
-    // Create provincial pie chart
+    // Provincial pie chart (PPC)
 this.provincialChartInstance = new Chart(
   this.provincialChart.nativeElement,
   {
