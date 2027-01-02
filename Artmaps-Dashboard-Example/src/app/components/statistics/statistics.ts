@@ -19,8 +19,10 @@ export class StatisticsComponent implements AfterViewInit, OnDestroy {
   // Connects our TypeScript code to the HTML canvas
   @ViewChild('yearlyChart')
   yearlyChart!: ElementRef<HTMLCanvasElement>;
-
+  @ViewChild('provincialChart')
+  provincialChart!: ElementRef<HTMLCanvasElement>;
   private chartInstance?: Chart;
+  private provincialChartInstance?: Chart;
 
   // Fictional assessment data
   yearlyAssessments = [
@@ -33,6 +35,22 @@ export class StatisticsComponent implements AfterViewInit, OnDestroy {
     { year: 2024, assessments: 224 },
     { year: 2025, assessments: 268 }
   ];
+  // Fictional provincial assessment data
+provincialAssessments = [
+  { province: 'Ontario', assessments: 390 },
+  { province: 'Quebec', assessments: 220 },
+  { province: 'British Columbia', assessments: 185 },
+  { province: 'Alberta', assessments: 140 },
+  { province: 'Manitoba', assessments: 65 },
+  { province: 'Saskatchewan', assessments: 55 },
+  { province: 'Nova Scotia', assessments: 48 },
+  { province: 'New Brunswick', assessments: 35 },
+  { province: 'Newfoundland and Labrador', assessments: 28 },
+  { province: 'Prince Edward Island', assessments: 12 },
+  { province: 'Yukon', assessments: 10 },
+  { province: 'Northwest Territories', assessments: 7 },
+  { province: 'Nunavut', assessments: 4 }
+];
 
   ngAfterViewInit(): void {
 
@@ -82,9 +100,64 @@ export class StatisticsComponent implements AfterViewInit, OnDestroy {
         }
       }
     });
+    // Create provincial pie chart
+this.provincialChartInstance = new Chart(
+  this.provincialChart.nativeElement,
+  {
+    type: 'pie',
+
+    data: {
+      labels: this.provincialAssessments.map(
+        item => item.province
+      ),
+
+      datasets: [{
+        data: this.provincialAssessments.map(
+          item => item.assessments
+        ),
+
+        backgroundColor: [
+          '#5276A7',
+          '#E07A5F',
+          '#81B29A',
+          '#F2CC8F',
+          '#9B8AC4',
+          '#5C9EAD',
+          '#D17AAB',
+          '#A3A847',
+          '#E6A157',
+          '#7895B2',
+          '#C27C65',
+          '#8B9D83',
+          '#B49FCC'
+        ],
+
+        borderWidth: 2,
+        borderColor: '#FFFFFF'
+      }]
+    },
+
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+
+      plugins: {
+        legend: {
+          display: true,
+          position: 'bottom'
+        },
+
+        tooltip: {
+          enabled: true
+        }
+      }
+    }
+  }
+);
   }
 
   ngOnDestroy(): void {
     this.chartInstance?.destroy();
+    this.provincialChartInstance?.destroy();
   }
 }
